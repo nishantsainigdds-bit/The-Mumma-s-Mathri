@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Offers | The Mumma's Mathri</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Page CSS -->
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family: 'Segoe UI', sans-serif;
+      background:#fff4e6;
+    }
+
+    /* HEADER */
+    .main-header{
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg,#b86b2b,#8b4513);
+      color: #fff;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo h1{
+      font-size: 28px;
+    }
+
+    .logo p{
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .navbar a{
+      color: #fff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover{
+      color: #ffe4c4;
+    }
+
+    .cart{
+      background:#fff;
+      color:#8b4513 !important;
+      padding:6px 14px;
+      border-radius:20px;
+      font-weight:600;
+    }
+
+    /* OFFERS SECTION */
+    .offers{
+      padding:40px;
+      max-width:1100px;
+      margin:auto;
+    }
+
+    .offers h2{
+      text-align:center;
+      color:#8b4513;
+      margin-bottom:30px;
+      font-size:32px;
+    }
+
+    .offers-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:#fff;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.1);
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform: translateY(-5px);
+    }
+
+    .card h3{
+      color:#b86b2b;
+      margin-bottom:10px;
+    }
+
+    .card p{
+      font-size:15px;
+      color:#555;
+    }
+
+    .card span{
+      display:inline-block;
+      margin-top:12px;
+      background:#b86b2b;
+      color:#fff;
+      padding:6px 14px;
+      border-radius:20px;
+      font-size:14px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      .main-header{
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .navbar{
+        margin-top: 10px;
+      }
+
+      .navbar a{
+        margin: 8px;
+        display: inline-block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+  <div class="logo">
+    <h1>The Mumma's Mathri</h1>
+    <p>Har Bite Mein Maa Ka Pyaar ❤️</p>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="offers.html">Offers</a>
+    <a href="account.html">My Account</a>
+    <a href="cart.html" class="cart">Cart 🛒</a>
+  </nav>
+</header>
+
+<!-- OFFERS -->
+<section class="offers">
+  <h2>Special Offers 🎉</h2>
+
+  <div class="offers-grid">
+    <div class="card">
+      <h3>Festival Combo</h3>
+      <p>Perfect mix of crunchy mathris for festive celebrations.</p>
+      <span>10% OFF</span>
+    </div>
+
+    <div class="card">
+      <h3>Monthly Subscription</h3>
+      <p>Fresh mathris delivered to your doorstep every month.</p>
+      <span>Save More 💰</span>
+    </div>
+
+    <div class="card">
+      <h3>First Order Deal</h3>
+      <p>New here? Enjoy a special discount on your first order.</p>
+      <span>Flat ₹50 OFF</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

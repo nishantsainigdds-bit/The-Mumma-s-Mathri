@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Account</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: 'Segoe UI', sans-serif;
+  background:#fff4e6;
+}
+
+/* HEADER */
+.main-header{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg,#b86b2b,#8b4513);
+  color: #fff;
+  padding: 15px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.logo h1{
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+.logo p{
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* NAVBAR */
+.navbar a{
+  color: #fff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar a:hover{
+  color: #ffe4c4;
+}
+
+.cart{
+  background:#fff;
+  color:#8b4513;
+  padding:6px 14px;
+  border-radius:20px;
+  font-weight:600;
+}
+
+/* DASHBOARD */
+.dashboard-container{
+  max-width: 600px;
+  margin: 60px auto;
+  background:#fff;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.dashboard-container h2{
+  text-align:center;
+  margin-bottom:20px;
+  color:#8b4513;
+}
+
+.dashboard{
+  list-style:none;
+}
+
+.dashboard li{
+  padding:15px;
+  margin:10px 0;
+  background:#fff4e6;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+  font-weight:500;
+}
+
+.dashboard li:hover{
+  background:#b86b2b;
+  color:#fff;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .main-header{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navbar{
+    margin-top: 10px;
+  }
+
+  .navbar a{
+    margin: 8px;
+    display: inline-block;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+  <div class="logo">
+    <h1>The Mumma's Mathri</h1>
+    <p>Pure Homemade Taste</p>
+  </div>
+
+  <nav class="navbar">
+    <a href="#">Home</a>
+    <a href="#">Shop</a>
+    <a href="#">My Account</a>
+    <a href="#" class="cart">Cart</a>
+  </nav>
+</header>
+
+<!-- DASHBOARD -->
+<div class="dashboard-container">
+  <h2>Customer Dashboard</h2>
+  <ul class="dashboard">
+    <li>My Profile</li>
+    <li>My Orders</li>
+    <li>Saved Addresses</li>
+    <li>Logout</li>
+  </ul>
+</div>
+
+</body>
+</html>

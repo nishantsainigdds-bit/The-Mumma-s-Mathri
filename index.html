@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Mumma's Mathri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background:#fff4e6;
+  }
+
+  header{
+    background:linear-gradient(135deg,#b86b2b,#8b4513);
+    color:#fff;
+    padding:20px;
+    text-align:center;
+  }
+
+  header h1{
+    margin:0;
+    font-size:28px;
+  }
+
+  header p{
+    margin:5px 0 0;
+    font-style:italic;
+  }
+
+  .container{
+    padding:20px;
+    max-width:1000px;
+    margin:auto;
+  }
+
+  .products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+  }
+
+  .card{
+    background:#fff;
+    border-radius:15px;
+    padding:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    text-align:center;
+    transition:0.3s;
+  }
+
+  .card:hover{
+    transform:translateY(-5px);
+  }
+
+  .card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:10px;
+  }
+
+  .card h3{
+    margin:10px 0 5px;
+  }
+
+  .price{
+    color:#b86b2b;
+    font-weight:bold;
+    margin-bottom:10px;
+  }
+
+  .qty-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+  }
+
+  .qty-box button{
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:#b86b2b;
+    color:#fff;
+    font-size:20px;
+    cursor:pointer;
+  }
+
+  .qty-box span{
+    min-width:30px;
+    font-weight:bold;
+    font-size:16px;
+  }
+
+  .summary{
+    margin-top:30px;
+    background:#fff;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    text-align:center;
+  }
+
+  .summary h2{
+    margin:0 0 15px;
+  }
+
+  .pay-btn{
+    background:#25d366;
+    color:#fff;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+  }
+
+  footer{
+    margin-top:40px;
+    background:#222;
+    color:#fff;
+    text-align:center;
+    padding:15px;
+    font-size:14px;
+  }
+  /* Fixed Pay Now Button */
+.pay-now-fixed{
+  position:fixed;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#25d366;
+  color:#fff;
+  padding:14px 40px;
+  border:none;
+  border-radius:40px;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,0.25);
+  z-index:1000;
+}
+/* WhatsApp Chat Button */
+.whatsapp-chat{
+  position:fixed;
+  bottom:90px; /* above Pay Now button */
+  right:20px;
+  background:#25d366;
+  color:#fff;
+  padding:12px 18px;
+  border-radius:50px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:16px;
+  font-weight:600;
+  text-decoration:none;
+  box-shadow:0 6px 18px rgba(0,0,0,0.25);
+  z-index:1001;
+}
+
+.whatsapp-chat img{
+  width:28px;
+  height:28px;
+}
+
+/* ===== Customer Care Widget ===== */
+.care-wrapper{
+  position:fixed;
+  bottom:160px;
+  right:20px;
+  z-index:1002;
+}
+
+.care-btn{
+  background:#b86b2b;
+  color:#fff;
+  border:none;
+  padding:14px 18px;
+  border-radius:40px;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,0.25);
+}
+
+.care-panel{
+  background:#fff;
+  width:260px;
+  padding:18px;
+  border-radius:18px;
+  margin-top:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  display:none;
+  animation:slideUp 0.3s ease;
+}
+
+.care-panel h3{
+  margin:0;
+  color:#b86b2b;
+}
+
+.care-panel p{
+  font-size:14px;
+  margin:8px 0 15px;
+  color:#444;
+}
+
+.care-action{
+  display:block;
+  text-decoration:none;
+  background:#f5f5f5;
+  color:#000;
+  padding:10px;
+  border-radius:12px;
+  margin-bottom:10px;
+  text-align:center;
+  font-weight:600;
+}
+
+.care-action.whatsapp{
+  background:#25d366;
+  color:#fff;
+}
+
+.care-action.mail{
+  background:#ffb703;
+  border:none;
+  cursor:pointer;
+}
+
+@keyframes slideUp{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.return-btn{
+  background:#b86b2b;
+  color:white;
+  padding:12px 22px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.return-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.return-box{
+  background:#fff;
+  padding:25px;
+  width:320px;
+  border-radius:14px;
+}
+
+.return-box h2{
+  margin-bottom:15px;
+  color:#b86b2b;
+}
+
+.return-box input,
+.return-box select,
+.return-box textarea{
+  width:100%;
+  padding:10px;
+  margin-bottom:12px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+.submit-btn{
+  width:100%;
+  background:#b86b2b;
+  color:white;
+  border:none;
+  padding:10px;
+  border-radius:8px;
+}
+
+.close-btn{
+  width:100%;
+  margin-top:8px;
+  background:#ddd;
+  border:none;
+  padding:8px;
+  border-radius:8px;
+}
+.return-wrapper{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  margin-top:30px;
+}
+
+
+.about{
+  background:#fff;
+  padding:40px 20px;
+  text-align:center;
+}
+.about h2{
+  color:#b86b2b;
+  margin-bottom:15px;
+}
+.about p{
+  max-width:700px;
+  margin:auto;
+  font-size:16px;
+  color:#444;
+}
+
+.why-us{
+  padding:40px 20px;
+  background:#fffaf3;
+  text-align:center;
+}
+.why-us h2{
+  color:#b86b2b;
+}
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  margin-top:25px;
+}
+.why-card{
+  background:#fff;
+  padding:18px;
+  border-radius:14px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  font-weight:600;
+}
+.why-us{
+  padding:40px 20px;
+  background:#fffaf3;
+  text-align:center;
+}
+.why-us h2{
+  color:#b86b2b;
+}
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  margin-top:25px;
+}
+.why-card{
+  background:#fff;
+  padding:18px;
+  border-radius:14px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  font-weight:600;
+}
+
+.reviews{
+  background:#fff;
+  padding:40px 20px;
+  text-align:center;
+}
+.reviews h2{
+  color:#b86b2b;
+  margin-bottom:20px;
+}
+.review-card{
+  max-width:600px;
+  margin:15px auto;
+  background:#fffaf3;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 5px 12px rgba(0,0,0,0.1);
+}
+.review-card span{
+  display:block;
+  margin-top:8px;
+  font-size:14px;
+  color:#555;
+}
+
+.delivery{
+  background:#fffaf3;
+  padding:35px 20px;
+  text-align:center;
+}
+.delivery h2{
+  color:#b86b2b;
+}
+.delivery p{
+  font-size:16px;
+  margin:6px 0;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* HEADER */
+.main-header{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg,#b86b2b,#8b4513);
+  color: #fff;
+  padding: 15px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.logo h1{
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+.logo p{
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* NAVBAR */
+.navbar a{
+  color: #fff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar a:hover{
+  color: #ffe4c4;
+}
+
+.cart{
+  background:#fff;
+  color:#8b4513 !important;
+  padding:6px 14px;
+  border-radius:20px;
+  font-weight:600;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .main-header{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navbar{
+    margin-top: 10px;
+  }
+
+  .navbar a{
+    margin: 8px;
+    display: inline-block;
+  }
+}
+
+/* Extra space so button doesn't overlap content */
+body{
+  padding-bottom:90px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="main-header">
+  <div class="logo">
+    <h1>The Mumma's Mathri</h1>
+    <p>Har Bite Mein Maa Ka Pyaar ❤️</p>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="offers.html">Offers</a>
+    <a href="account.html">My Account</a>
+    <a href="cart.html" class="cart">Cart 🛒</a>
+  </nav>
+</header>
+
+
+
+<div class="container">
+
+  <div class="products" id="productList"></div>
+
+  <div class="summary">
+    <h2>Total Amount: ₹<span id="total">0</span></h2>
+    <button class="pay-btn" onclick="checkout()">Order on WhatsApp</button>
+  </div>
+
+</div>
+<button class="pay-now-fixed" onclick="checkout()">
+  Pay Now 
+</button>
+
+<!-- WhatsApp Chat Box -->
+<a 
+  class="whatsapp-chat" 
+  href="https://wa.me/919887656441?text=Hello%20The%20Mumma's%20Mathri,%20I%20have%20a%20query"
+  target="_blank"
+>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+  Chat with us
+</a>
+
+<!-- Customer Care Floating Widget -->
+<div class="care-wrapper">
+  <button class="care-btn" onclick="toggleCare()">🎧 Customer Care</button>
+
+  <div class="care-panel" id="carePanel">
+    <h3>Need Help?</h3>
+    <p>We’re happy to assist you 😊</p>
+
+    <a href="tel:9887656441" class="care-action">📞 Call Now</a>
+
+    <a 
+      href="https://wa.me/919887656441?text=Hello%20I%20need%20help%20with%20my%20order"
+      target="_blank"
+      class="care-action whatsapp"
+    >
+      💬 WhatsApp Support
+    </a>
+
+    <button class="care-action mail" onclick="sendQuery()">
+      ✉️ Send Query
+    </button>
+  </div>
+</div>
+
+
+
+<div class="return-modal" id="returnModal">
+  <div class="return-box">
+    <h2>Return Your Order</h2>
+
+    <input type="text" id="orderId" placeholder="Order ID *">
+    <input type="tel" id="phone" placeholder="Phone Number *">
+
+    <select id="reason">
+      <option value="">Select Reason</option>
+      <option>Damaged Product</option>
+      <option>Wrong Item Delivered</option>
+      <option>Quality Issue</option>
+      <option>Other</option>
+    </select>
+
+    <textarea id="message" placeholder="Additional details (optional)"></textarea>
+
+    <button class="submit-btn" onclick="submitReturn()">Submit Return</button>
+    <button class="close-btn" onclick="closeReturn()">Cancel</button>
+  </div>
+</div>
+
+<div class="return-wrapper">
+  <button class="return-btn" onclick="openReturn()">🔄 Return Order</button>
+</div>
+
+<section class="about">
+  <div class="container">
+    <h2>👩‍🍳 About Mumma</h2>
+    <p>
+      The Mumma’s Mathri is not just a snack — it’s a feeling 💛  
+      Handmade with love, traditional recipes, and zero shortcuts.  
+      Every bite reminds you of home, warmth, and maa ke haath ka swaad.
+    </p>
+  </div>
+</section>
+
+<section class="why-us">
+  <div class="container">
+    <h2>✨ Why Mumma’s Mathri?</h2>
+
+    <div class="why-grid">
+      <div class="why-card">🥣 100% Homemade</div>
+      <div class="why-card">🌿 No Preservatives</div>
+      <div class="why-card">🔥 Freshly Fried</div>
+      <div class="why-card">❤️ Made with Love</div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="container">
+    <h2>💬 What Customers Say</h2>
+
+    <div class="review-card">
+      ⭐⭐⭐⭐⭐ <br>
+      “Bilkul ghar jaisi mathri! Super crispy 😍”
+      <span>- Pooja, Kota</span>
+    </div>
+
+    <div class="review-card">
+      ⭐⭐⭐⭐⭐ <br>
+      “Once ordered, now regular customer ❤️”
+      <span>- Aman, Jaipur</span>
+    </div>
+  </div>
+</section>
+
+<section class="delivery">
+  <div class="container">
+    <h2>🚚 Delivery & Payment</h2>
+    <p>📍 Delivery available in Kota</p>
+    <p>💵 Cash on Delivery</p>
+    <p>📦 Same day fresh packing</p>
+  </div>
+</section>
+
+
+<footer>
+  📍 Kota | 📞 9887656441, 9587314491 <br>
+  © 2026 The Mumma's Mathri
+</footer>
+
+<script>
+  const products = [
+    {name:"Classic Mathri", price:350, img:"https://m.media-amazon.com/images/I/61yDLLc2whL._AC_UF894,1000_QL80_.jpg", qty:0},
+    {name:"Only maida mathri", price:240, img:"https://thumbs.dreamstime.com/b/wheat-flour-sweet-mathri-atta-ki-meethi-mathri-50809759.jpg", qty:0},
+    {name:"Maida suji mathri", price:150, img:"https://i.ytimg.com/vi/8k-vvQ7t6Ak/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDmnE9ekVbqwMuryKe60HBmx5bEIg", qty:0},
+    {name:"Atta suji mathri", price:130, img:"https://i.ytimg.com/vi/TZnC_A_I7J0/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCbxZE3wjqiFSdYoQYMx68RFgxvng", qty:0}
+  ];
+
+  const productList = document.getElementById("productList");
+  const totalSpan = document.getElementById("total");
+
+  function render(){
+    productList.innerHTML = "";
+    let total = 0;
+
+    products.forEach((p,i)=>{
+      total += p.price * p.qty;
+
+      productList.innerHTML += `
+        <div class="card">
+          <img src="${p.img}">
+          <h3>${p.name}</h3>
+          <div class="price">₹${p.price}</div>
+
+          <div class="qty-box">
+            <button onclick="changeQty(${i},-1)">−</button>
+            <span>${p.qty}</span>
+            <button onclick="changeQty(${i},1)">+</button>
+          </div>
+        </div>
+      `;
+    });
+
+    totalSpan.innerText = total;
+  }
+
+  function changeQty(index, change){
+    if(products[index].qty + change < 0) return;
+    products[index].qty += change;
+    render();
+  }
+
+  function checkout(){
+    let message = "Hello, I want to order:%0A";
+    let total = 0;
+
+    products.forEach(p=>{
+      if(p.qty > 0){
+        message += `• ${p.name} x ${p.qty} = ₹${p.qty*p.price}%0A`;
+        total += p.qty * p.price;
+      }
+    });
+
+    if(total === 0){
+      alert("Please add at least one item.");
+      return;
+    }
+
+    message += `%0ATotal Amount: ₹${total}`;
+
+    window.open(`https://wa.me/919887656441?text=${message}`, "_blank");
+  }
+  // ===== WhatsApp Chat Button (JS) =====
+const whatsappBtn = document.createElement("a");
+
+whatsappBtn.href =
+  "https://wa.me/919887656441?text=Hello%20The%20Mumma's%20Mathri,%20I%20have%20a%20query";
+whatsappBtn.target = "_blank";
+whatsappBtn.className = "whatsapp-chat";
+whatsappBtn.innerHTML = `
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+  Chat with us
+`;
+
+document.body.appendChild(whatsappBtn);
+
+
+  render();
+
+
+function toggleCare(){
+  const panel = document.getElementById("carePanel");
+  panel.style.display = panel.style.display === "block" ? "none" : "block";
+}
+
+function sendQuery(){
+  alert("Thank you ❤️\nOur team will contact you shortly!");
+}
+
+const modal = document.getElementById("returnModal");
+
+function openReturn(){
+  modal.style.display = "flex";
+}
+
+function closeReturn(){
+  modal.style.display = "none";
+}
+
+function submitReturn(){
+  const orderId = document.getElementById("orderId").value;
+  const phone = document.getElementById("phone").value;
+  const reason = document.getElementById("reason").value;
+
+  if(!orderId || !phone || !reason){
+    alert("Fill all required fields");
+    return;
+  }
+
+  alert("Return request submitted successfully!");
+  closeReturn();
+}
+
+
+
+</script>
+
+</body>
+</html>

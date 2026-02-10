@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Mumma's Mathri | Products</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:#fff4e6;
+  padding-bottom:90px;
+}
+
+/* ===== HEADER ===== */
+.main-header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:linear-gradient(135deg,#b86b2b,#8b4513);
+  color:#fff;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo h1{ font-size:28px; }
+.logo p{ font-size:14px; }
+
+.navbar a{
+  color:#fff;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:500;
+}
+
+.cart{
+  background:#fff;
+  color:#8b4513;
+  padding:6px 14px;
+  border-radius:20px;
+}
+
+/* ===== PRODUCTS ===== */
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:#fff;
+  padding:15px;
+  border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  text-align:center;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.price{
+  color:#b86b2b;
+  font-weight:bold;
+  margin:10px 0;
+}
+
+.qty-box{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+
+.qty-box button{
+  width:35px;
+  height:35px;
+  border:none;
+  border-radius:50%;
+  background:#b86b2b;
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* ===== SUMMARY ===== */
+.summary{
+  margin-top:30px;
+  background:#fff;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+}
+
+.pay-btn,
+.pay-now-fixed{
+  background:#25d366;
+  color:#fff;
+  border:none;
+  border-radius:30px;
+  padding:12px 30px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* ===== FIXED PAY ===== */
+.pay-now-fixed{
+  position:fixed;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:1000;
+}
+
+/* ===== WHATSAPP ===== */
+.whatsapp-chat{
+  position:fixed;
+  bottom:90px;
+  right:20px;
+  background:#25d366;
+  color:#fff;
+  padding:12px 18px;
+  border-radius:50px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+}
+
+.whatsapp-chat img{
+  width:28px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  margin-top:40px;
+  background:#222;
+  color:#fff;
+  text-align:center;
+  padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="main-header">
+  <div class="logo">
+    <h1>The Mumma's Mathri</h1>
+    <p>Har Bite Mein Maa Ka Pyaar ❤️</p>
+  </div>
+
+  <nav class="navbar">
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">Offers</a>
+    <a href="#">My Account</a>
+    <a href="#" class="cart">Cart 🛒</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="products" id="productList"></div>
+
+  <div class="summary">
+    <h2>Total Amount: ₹<span id="total">0</span></h2>
+    <button class="pay-btn" onclick="checkout()">Order on WhatsApp</button>
+  </div>
+
+</div>
+
+<button class="pay-now-fixed" onclick="checkout()">Pay Now</button>
+
+<a class="whatsapp-chat"
+   href="https://wa.me/919887656441?text=Hello%20The%20Mumma's%20Mathri"
+   target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+  Chat with us
+</a>
+
+<footer>
+  📍 Kota | 📞 9887656441, 9587314491 <br>
+  © 2026 The Mumma's Mathri
+</footer>
+
+<script>
+/* ===== PRODUCTS DATA ===== */
+const products = [
+  {
+    name:"Classic Mathri",
+    price:350,
+    img:"https://m.media-amazon.com/images/I/61yDLLc2whL._AC_UF894,1000_QL80_.jpg",
+    qty:0
+  },
+  {
+    name:"Only Maida Mathri",
+    price:240,
+    img:"https://thumbs.dreamstime.com/b/wheat-flour-sweet-mathri-atta-ki-meethi-mathri-50809759.jpg",
+    qty:0
+  },
+  {
+    name:"Maida Suji Mathri",
+    price:150,
+    img:"https://i.ytimg.com/vi/8k-vvQ7t6Ak/hq720.jpg",
+    qty:0
+  },
+  {
+    name:"Atta Suji Mathri",
+    price:130,
+    img:"https://i.ytimg.com/vi/TZnC_A_I7J0/hq720.jpg",
+    qty:0
+  }
+];
+
+const productList = document.getElementById("productList");
+const totalSpan = document.getElementById("total");
+
+/* ===== RENDER ===== */
+function render(){
+  productList.innerHTML = "";
+  let total = 0;
+
+  products.forEach((p,i)=>{
+    total += p.price * p.qty;
+
+    productList.innerHTML += `
+      <div class="card">
+        <img src="${p.img}">
+        <h3>${p.name}</h3>
+        <div class="price">₹${p.price}</div>
+
+        <div class="qty-box">
+          <button onclick="changeQty(${i},-1)">−</button>
+          <span>${p.qty}</span>
+          <button onclick="changeQty(${i},1)">+</button>
+        </div>
+      </div>
+    `;
+  });
+
+  totalSpan.innerText = total;
+}
+
+/* ===== QTY ===== */
+function changeQty(index, change){
+  if(products[index].qty + change < 0) return;
+  products[index].qty += change;
+  render();
+}
+
+/* ===== CHECKOUT ===== */
+function checkout(){
+  let message = "Hello, I want to order:%0A";
+  let total = 0;
+
+  products.forEach(p=>{
+    if(p.qty > 0){
+      message += `• ${p.name} x ${p.qty} = ₹${p.qty*p.price}%0A`;
+      total += p.qty * p.price;
+    }
+  });
+
+  if(total === 0){
+    alert("Please add at least one item.");
+    return;
+  }
+
+  message += `%0ATotal Amount: ₹${total}`;
+  window.open(`https://wa.me/919887656441?text=${message}`, "_blank");
+}
+
+render();
+</script>
+
+</body>
+</html>

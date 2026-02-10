@@ -1,0 +1,47 @@
+body{
+  margin:0;
+  font-family:Segoe UI, sans-serif;
+  background:#fff4e6;
+}
+
+header{
+  background:#b86b2b;
+  padding:15px;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+}
+
+nav a{
+  color:white;
+  margin:0 10px;
+  text-decoration:none;
+}
+
+.hero{
+  text-align:center;
+  padding:60px;
+}
+
+.btn{
+  background:#8b4513;
+  color:white;
+  padding:10px 20px;
+  border:none;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+.card, .product-card{
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  text-align:center;
+}

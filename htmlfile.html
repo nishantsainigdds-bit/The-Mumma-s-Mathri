@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Mumma's Mathri</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="main-header">
+  <div class="logo">
+    <h1>The Mumma's Mathri</h1>
+    <p>Har Bite Mein Maa Ka Pyaar ❤️</p>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="offers.html">Offers</a>
+    <a href="account.html">My Account</a>
+    <a href="cart.html" class="cart">Cart 🛒</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="products" id="productList"></div>
+
+  <div class="summary">
+    <h2>Total Amount: ₹<span id="total">0</span></h2>
+    <button class="pay-btn" onclick="checkout()">Order on WhatsApp</button>
+  </div>
+</div>
+
+<button class="pay-now-fixed" onclick="checkout()">Pay Now</button>
+
+<a class="whatsapp-chat"
+   href="https://wa.me/919887656441?text=Hello%20The%20Mumma's%20Mathri,%20I%20have%20a%20query"
+   target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+  Chat with us
+</a>
+
+<!-- Customer Care -->
+<div class="care-wrapper">
+  <button class="care-btn" onclick="toggleCare()">🎧 Customer Care</button>
+
+  <div class="care-panel" id="carePanel">
+    <h3>Need Help?</h3>
+    <p>We’re happy to assist you 😊</p>
+
+    <a href="tel:9887656441" class="care-action">📞 Call Now</a>
+    <a href="https://wa.me/919887656441?text=Hello%20I%20need%20help%20with%20my%20order"
+       target="_blank"
+       class="care-action whatsapp">💬 WhatsApp Support</a>
+
+    <button class="care-action mail" onclick="sendQuery()">✉️ Send Query</button>
+  </div>
+</div>
+
+<!-- Return Modal -->
+<div class="return-modal" id="returnModal">
+  <div class="return-box">
+    <h2>Return Your Order</h2>
+
+    <input type="text" id="orderId" placeholder="Order ID *">
+    <input type="tel" id="phone" placeholder="Phone Number *">
+
+    <select id="reason">
+      <option value="">Select Reason</option>
+      <option>Damaged Product</option>
+      <option>Wrong Item Delivered</option>
+      <option>Quality Issue</option>
+      <option>Other</option>
+    </select>
+
+    <textarea id="message" placeholder="Additional details (optional)"></textarea>
+
+    <button class="submit-btn" onclick="submitReturn()">Submit Return</button>
+    <button class="close-btn" onclick="closeReturn()">Cancel</button>
+  </div>
+</div>
+
+<div class="return-wrapper">
+  <button class="return-btn" onclick="openReturn()">🔄 Return Order</button>
+</div>
+
+<section class="about">
+  <h2>👩‍🍳 About Mumma</h2>
+  <p>
+    Handmade with love, traditional recipes, and zero shortcuts.
+    Every bite reminds you of maa ke haath ka swaad 💛
+  </p>
+</section>
+
+<section class="why-us">
+  <h2>✨ Why Mumma’s Mathri?</h2>
+  <div class="why-grid">
+    <div class="why-card">🥣 100% Homemade</div>
+    <div class="why-card">🌿 No Preservatives</div>
+    <div class="why-card">🔥 Freshly Fried</div>
+    <div class="why-card">❤️ Made with Love</div>
+  </div>
+</section>
+
+<section class="reviews">
+  <h2>💬 What Customers Say</h2>
+  <div class="review-card">
+    ⭐⭐⭐⭐⭐<br>
+    “Bilkul ghar jaisi mathri!”
+    <span>- Pooja, Kota</span>
+  </div>
+</section>
+
+<section class="delivery">
+  <h2>🚚 Delivery & Payment</h2>
+  <p>📍 Kota</p>
+  <p>💵 Cash on Delivery</p>
+  <p>📦 Same Day Packing</p>
+</section>
+
+<footer>
+  📍 Kota | 📞 9887656441, 9587314491 <br>
+  © 2026 The Mumma's Mathri
+</footer>
+
+<!-- JS -->
+<script src="script.js"></script>
+</body>
+</html>

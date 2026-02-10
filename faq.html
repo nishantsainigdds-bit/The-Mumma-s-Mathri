@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FAQ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family: 'Segoe UI', sans-serif;
+      background:#fff4e6;
+    }
+
+    /* HEADER */
+    .main-header{
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg,#b86b2b,#8b4513);
+      color: #fff;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* LOGO */
+    .logo h1{
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    .logo p{
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* NAVBAR */
+    .navbar a{
+      color: #fff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover{
+      color: #ffe4c4;
+    }
+
+    .cart{
+      background:#fff;
+      color:#8b4513;
+      padding:6px 14px;
+      border-radius:20px;
+      font-weight:600;
+    }
+
+    /* FAQ SECTION */
+    .faq{
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .faq h2{
+      text-align: center;
+      margin-bottom: 25px;
+      color:#8b4513;
+    }
+
+    .faq p{
+      margin-bottom: 15px;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      .main-header{
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .navbar{
+        margin-top: 10px;
+      }
+
+      .navbar a{
+        margin: 8px;
+        display: inline-block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="main-header">
+    <div class="logo">
+      <h1>The Mumma's Mathri</h1>
+      <p>Homemade Taste</p>
+    </div>
+
+    <nav class="navbar">
+      <a href="#">Home</a>
+      <a href="#">Products</a>
+      <a href="#">FAQ</a>
+      <a href="#" class="cart">Cart</a>
+    </nav>
+  </header>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <p><strong>Q:</strong> What is the shelf life?<br>
+       <strong>A:</strong> 30–45 days.</p>
+
+    <p><strong>Q:</strong> What is the delivery time?<br>
+       <strong>A:</strong> 2–5 days.</p>
+  </section>
+
+</body>
+</html>

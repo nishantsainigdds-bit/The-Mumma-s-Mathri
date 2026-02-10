@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: 'Segoe UI', sans-serif;
+  background:#fff4e6;
+}
+
+/* HEADER */
+.main-header{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg,#b86b2b,#8b4513);
+  color: #fff;
+  padding: 15px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.logo h1{
+  font-size: 28px;
+}
+
+.logo p{
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* NAVBAR */
+.navbar a{
+  color: #fff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar a:hover{
+  color: #ffe4c4;
+}
+
+.cart-btn{
+  background:#fff;
+  color:#8b4513;
+  padding:6px 14px;
+  border-radius:20px;
+  font-weight:600;
+}
+
+/* CART SECTION */
+.cart-container{
+  max-width: 900px;
+  margin: 40px auto;
+  background:#fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.cart-container h2{
+  margin-bottom: 20px;
+  color:#8b4513;
+}
+
+#cartItems li{
+  list-style:none;
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  margin-top: 20px;
+  background:#8b4513;
+  color:#fff;
+  padding:12px 28px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#b86b2b;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .main-header{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navbar{
+    margin-top: 10px;
+  }
+
+  .navbar a{
+    margin: 8px;
+    display: inline-block;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+  <div class="logo">
+    <h1>The Mumma's Mathri</h1>
+    <p>Homemade Taste</p>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html" class="cart-btn">Cart</a>
+  </nav>
+</header>
+
+<!-- CART -->
+<section class="cart-container">
+  <h2>Your Cart</h2>
+  <ul id="cartItems">
+    <li>No items in cart</li>
+  </ul>
+
+  <a class="btn" href="checkout.html">Proceed to Checkout</a>
+</section>
+
+</body>
+</html>
